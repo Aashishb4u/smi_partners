@@ -2,6 +2,8 @@
 
 Marketing website for SMI Partners, built with Next.js from the client's wireframe designs (11 pages, delivered as one PDF).
 
+Design reference: [SMI Partners wireframes (PDF)](docs/design/smi-partners-wireframes.pdf)
+
 Tagline: **Shape. Mobilise. Implement.**
 
 ## Stack
