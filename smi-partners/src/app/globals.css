@@ -630,7 +630,6 @@ img {
 
 .xcard::before {
   content: "";
-  display: none; /* drawn in the background plate on desktop */
   position: absolute;
   left: -1px;
   top: calc(17 * var(--u));
