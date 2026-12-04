@@ -14,6 +14,14 @@ const LINKS = [
 export default function Header() {
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+
+  useEffect(() => {
+    const onScroll = () => setAtTop(scrollY < 8);
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     // Sections carry data-nav. Stacked slides overlap, so the last one crossing the middle line wins.
@@ -39,7 +47,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="header">
+    <header className={`header${atTop && !open ? " header--top" : ""}`}>
       <div className="header__in">
         <a className="logo" href="#top" aria-label="SMI Partners, back to top">
           <b>SMI</b> <span>PARTNERS</span>

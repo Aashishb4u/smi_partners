@@ -4,7 +4,7 @@
  * the viewport. Below 1100px wide the absolute layout collapses into a stacked flow.
  */
 :root {
-  --bg: #f8f6f0;
+  --bg: #f7f6f0;
   --ink: #21242c;
   --gold: #a7855e;
   --muted: #9aa0ae;
@@ -205,6 +205,23 @@ img {
   user-select: none;
 }
 
+@media (min-width: 1100px) {
+  .place.bleed {
+    left: calc(50% - 50vw);
+    width: 100vw;
+    max-width: none;
+    height: calc(var(--w) * var(--u) / var(--ar));
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+
+  .place.bleed--r {
+    left: calc(var(--x) * var(--u));
+    width: calc(50% + 50vw - var(--x) * var(--u));
+    object-position: 0 100%;
+  }
+}
+
 /* full-bleed decor for slides: covers the viewport like background-size: cover, bottom anchored */
 .stage {
   position: absolute;
@@ -230,6 +247,12 @@ img {
   inset: 0 0 auto;
   z-index: 50;
   background: var(--bg);
+  transition: background-color 0.3s ease;
+}
+
+/* at the very top the hero artwork shows through the header */
+.header--top {
+  background-color: transparent;
 }
 
 .header__in {
@@ -867,7 +890,7 @@ img {
   height: calc(48 * var(--u));
   padding: calc(11 * var(--u)) calc(15 * var(--u)) 0;
   border: 0.6px solid var(--gold);
-  background: var(--bg);
+  background: #f6f6f5;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -906,10 +929,8 @@ img {
 .cform .btn {
   justify-self: start;
   margin-top: calc(7 * var(--u));
-  padding: 0 calc(22 * var(--u));
-  font-size: calc(12 * var(--u));
-  letter-spacing: 0.24em;
-  gap: calc(16 * var(--u));
+  padding: 0 calc(18 * var(--u));
+  gap: calc(12 * var(--u));
 }
 
 .form-note {

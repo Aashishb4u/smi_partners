@@ -32,11 +32,23 @@ export function Decor({ children, h = 741, className = "decor" }: { children: Re
   );
 }
 
-/** Image placed at its PDF rect (x, y, width) inside a frame or stage. */
-export function Place({ src, x, y, w, h = 741, className = "", alt = "" }: { src: string; x: number; y: number; w: number; h?: number; className?: string; alt?: string }) {
+/**
+ * Image placed at its PDF rect (x, y, width) inside a frame or stage.
+ * `bleed` (the file's width / height) stretches it to the viewport's right edge, and to the left edge when x is 0,
+ * on screens wider than the frame; the height stays put and the extra width is cropped from top and bottom.
+ */
+export function Place({ src, x, y, w, h = 741, className = "", alt = "", bleed }: { src: string; x: number; y: number; w: number; h?: number; className?: string; alt?: string; bleed?: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={`place ${className}`} src={src} alt={alt} aria-hidden={alt ? undefined : true} loading="lazy" decoding="async" style={{ ...at(x, y, w), "--h": h } as CSSProperties} />
+    <img
+      className={`place ${bleed ? (x ? "bleed bleed--r" : "bleed") : ""} ${className}`}
+      src={src}
+      alt={alt}
+      aria-hidden={alt ? undefined : true}
+      loading="lazy"
+      decoding="async"
+      style={{ ...at(x, y, w), "--h": h, "--ar": bleed } as CSSProperties}
+    />
   );
 }
 

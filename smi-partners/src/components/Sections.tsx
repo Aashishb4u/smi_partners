@@ -142,7 +142,7 @@ const EXPERTISE = [
 export function Expertise() {
   return (
     <Section id="expertise" nav="approach" label="How the three dimensions translate into our work">
-      <Place src="/img/expertise-bg.webp" x={0} y={92} w={1317} className="hide-m" />
+      <Place src="/img/expertise-bg.webp" x={0} y={92} w={1317} bleed={3950 / 1946} className="hide-m" />
       <Eyebrow>Our expertise</Eyebrow>
       <h2 className="a f lh w5 tight" style={{ ...at(47, 111), ...fs(66.9, 73.6) }}>
         Knowledge Areas
@@ -214,7 +214,7 @@ const ICON_BOX = [
 export function Clients() {
   return (
     <Section id="client-groups" nav="client-groups" label="Who we work with">
-      <Place src="/img/clients-band.webp" x={0} y={630} w={1317} className="hide-m" />
+      <Place src="/img/clients-band.webp" x={0} y={630} w={1317} bleed={3950 / 332} className="hide-m" />
       <h2 className="a cx f lh w5 tight center" style={{ ...at(658.5, 110.4), ...fs(72.1, 79.3), whiteSpace: "nowrap" }}>
         Who we work with
       </h2>
@@ -236,7 +236,7 @@ export function Clients() {
               {c.d}
             </p>
             <hr style={{ marginBottom: "calc(2.8 * var(--u))" }} />
-            <ul className="ticks" style={{ maxWidth: "calc(230 * var(--u))" }}>
+            <ul className="ticks" style={{ maxWidth: "calc(240 * var(--u))" }}>
               {c.items.map((it) => (
                 <li key={it}>{it}</li>
               ))}
@@ -252,7 +252,7 @@ export function ExperienceSection() {
   return (
     <section id="experience" className="section" data-nav="experience" aria-label="Experience">
       <div className="frame" style={{ height: "auto", minHeight: "calc(741 * var(--u))" }}>
-        <Place src="/img/world-map.webp" x={538} y={169} w={727} className="first" alt="World map highlighting the countries where SMI Partners’ senior team has worked" />
+        <Place src="/img/world-map.webp" x={538} y={161} w={727} className="first" alt="World map highlighting the countries where SMI Partners’ senior team has worked" />
         <h2 className="a f lh w5 tight" style={{ ...at(47, 162), ...fs(66.9, 65) }}>
           Global experience <br />
           Local insight
@@ -274,7 +274,7 @@ export function ExperienceSection() {
 export function Network() {
   return (
     <Section id="network" nav="network" label="Network">
-      <Place src="/img/network-bg.webp" x={40} y={115} w={1277} />
+      <Place src="/img/network-bg.webp" x={40} y={115} w={1277} bleed={3830 / 1878} />
       <h2 className="a f lh w5 tight" style={{ ...at(47, 177.3, 480), ...fs(52.5, 46) }}>
         We mobilise the right expertise and resources for every assignment
       </h2>
@@ -289,7 +289,7 @@ export function Network() {
         </p>
       </div>
       <div className="a" style={at(48, 516, 219)}>
-        <a className="btn btn--dark" href="#contact" style={{ width: "100%" }}>
+        <a className="btn btn--dark" href="#contact" style={{ width: "100%", letterSpacing: "0.1em" }}>
           Register your interest <Arrow />
         </a>
       </div>
@@ -322,7 +322,7 @@ export function Blog() {
 export function Contact() {
   return (
     <Section id="contact" nav="contact" label="Contact">
-      <Place src="/img/contact-mountains.webp" x={0} y={432} w={1317} />
+      <Place src="/img/contact-mountains.webp" x={0} y={432} w={1317} bleed={3511 / 823} />
       <h2 className="a f lh w5 tight" style={{ ...at(45, 137), ...fs(101, 92) }}>
         Discuss <br />
         an initiative
