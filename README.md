@@ -69,7 +69,7 @@ One page; the header links jump to each section.
 
 ### Scrolling
 
-Sections 1 to 4 use a slide-based parallax: each one pins while the next slides up over it. The rest scroll normally and fade in. Native scrolling is kept, and reduced-motion settings are respected.
+Sections 1 to 6 (hero to the second Knowledge Areas page) use a slide-based parallax: each one pins while the next slides up over it. The rest scroll normally and fade in. Native scrolling is kept, and reduced-motion settings are respected.
 
 ### Design fidelity
 

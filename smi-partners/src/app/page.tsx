@@ -36,16 +36,16 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Header />
       <main id="main">
-        {/* First four sections: slide-based parallax stack */}
+        {/* First six sections: slide-based parallax stack */}
         <SlideStack>
           <Hero />
           <Why />
           <Values />
           <Approach />
+          <Knowledge />
+          <Expertise />
         </SlideStack>
         {/* Remaining sections: normal scrolling */}
-        <Knowledge />
-        <Expertise />
         <Clients />
         <ExperienceSection />
         <Network />

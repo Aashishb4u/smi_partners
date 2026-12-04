@@ -6,12 +6,25 @@ import { Arrow, Decor, Eyebrow, Paths, Place, ScrollBtn, at, fs, type PathData }
 
 const decor = data as unknown as Record<string, PathData[]> & { clientIcons: PathData[][] };
 
-function Section({ id, nav, label, h, children }: { id: string; nav?: string; label: string; h?: number; children: ReactNode }) {
+/** `slide` joins the section to the SlideStack (same markup as the opening slides). */
+function Section({ id, nav, label, h, slide, children }: { id: string; nav?: string; label: string; h?: number; slide?: boolean; children: ReactNode }) {
+  const frame = (
+    <div className="frame" style={h ? ({ "--h": h } as CSSProperties) : undefined}>
+      {children}
+    </div>
+  );
+  if (slide)
+    return (
+      <>
+        <span id={id} className="anchor" />
+        <section className="section slide" data-nav={nav} aria-label={label}>
+          <div className="slide__inner">{frame}</div>
+        </section>
+      </>
+    );
   return (
     <section id={id} className="section" data-nav={nav} aria-label={label}>
-      <div className="frame" style={h ? ({ "--h": h } as CSSProperties) : undefined}>
-        {children}
-      </div>
+      {frame}
     </section>
   );
 }
@@ -57,7 +70,7 @@ const DIMENSIONS: { x: number; title: string; desc: string; ml: number; areas: A
 
 export function Knowledge() {
   return (
-    <Section id="knowledge" nav="approach" label="Knowledge areas">
+    <Section slide id="knowledge" nav="approach" label="Knowledge areas">
       <Decor className="decor hide-m">
         <Paths items={decor.knowledge} />
       </Decor>
@@ -68,12 +81,12 @@ export function Knowledge() {
       <p className="a f kicker" style={at(47, 197)}>
         Three integrated dimensions
       </p>
-      <p className="a f lh reveal" style={{ ...at(876, 156, 245), ...fs(18, 19) }}>
+      <p className="a f lh" style={{ ...at(876, 156, 245), ...fs(18, 19) }}>
         A connected perspective on the forces that shape business, societies and international relationships.
       </p>
       <div className="dims">
         {DIMENSIONS.map((d, i) => (
-          <article key={d.title} className="dim reveal" style={{ left: `calc(${d.x} * var(--u))`, width: "calc(391 * var(--u))", transitionDelay: `${i * 0.12}s` }}>
+          <article key={d.title} className="dim" style={{ left: `calc(${d.x} * var(--u))`, width: "calc(391 * var(--u))" }}>
             <div className="dim__body" style={{ top: "calc(-4.6 * var(--u))" }}>
               <h3 className="f" style={{ minHeight: "calc(62 * var(--u))", maxWidth: "calc(330 * var(--u))" }}>
                 {d.title}
@@ -141,7 +154,7 @@ const EXPERTISE = [
 
 export function Expertise() {
   return (
-    <Section id="expertise" nav="approach" label="How the three dimensions translate into our work">
+    <Section slide id="expertise" nav="approach" label="How the three dimensions translate into our work">
       <Place src="/img/expertise-bg.webp" x={0} y={92} w={1317} bleed={3950 / 1946} className="hide-m" />
       <Eyebrow>Our expertise</Eyebrow>
       <h2 className="a f lh w5 tight" style={{ ...at(47, 111), ...fs(66.9, 73.6) }}>
@@ -150,12 +163,12 @@ export function Expertise() {
       <p className="a f lh w5" style={{ ...at(48, 195), ...fs(26, 28) }}>
         How the three dimensions translate into our work.
       </p>
-      <p className="a f lh quote reveal" style={{ ...at(877, 131, 330), ...fs(18, 19) }}>
+      <p className="a f lh quote" style={{ ...at(877, 131, 330), ...fs(18, 19) }}>
         Turning integrated expertise into practical action across markets, institutions and stakeholder environments.
       </p>
       <div className="xcards">
-        {EXPERTISE.map((c, i) => (
-          <article key={c.title} className="xcard reveal" style={{ left: `calc(${c.x} * var(--u))`, width: "calc(390 * var(--u))", transitionDelay: `${i * 0.12}s` }}>
+        {EXPERTISE.map((c) => (
+          <article key={c.title} className="xcard" style={{ left: `calc(${c.x} * var(--u))`, width: "calc(390 * var(--u))" }}>
             <div className="xcard__in" style={{ paddingTop: "calc(12.4 * var(--u))" }}>
               <h3 className="f">{c.title}</h3>
               <p>{c.desc}</p>
