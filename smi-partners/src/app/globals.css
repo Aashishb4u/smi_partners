@@ -993,16 +993,28 @@ img {
     padding-top: 84px;
   }
 
+  /* Slides are taller than a phone screen: a sticky stack would cover them before they are read. */
   .slide {
+    position: relative;
+    top: auto !important;
     height: auto;
-    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .slide + .slide {
+    box-shadow: none;
   }
 
   .slide__inner {
     position: relative;
-    min-height: 100svh;
     display: flex;
     flex-direction: column;
+    transform: none;
+    will-change: auto;
+  }
+
+  .slide::after {
+    display: none;
   }
 
   .stage {
@@ -1211,7 +1223,7 @@ img {
   .xcard,
   .clients4 > li {
     position: relative;
-    top: auto;
+    top: auto !important;
     left: auto !important;
     width: auto !important;
     height: auto;
