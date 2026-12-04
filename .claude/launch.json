@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "smi-dev", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "smi-partners", "run", "dev", "--", "-p", "3123"], "port": 3123 }
+  ]
+}
