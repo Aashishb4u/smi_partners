@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "pm2": "pm2 startOrReload ecosystem.config.cjs --update-env"
   },
   "dependencies": {
     "next": "16.5.0",

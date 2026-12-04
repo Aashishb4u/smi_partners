@@ -27,6 +27,20 @@ npm run build && npm start   # production
 npm run lint
 ```
 
+## Deploy with PM2
+
+PM2 must be installed on the server (`npm i -g pm2`).
+
+```bash
+cd smi-partners
+npm ci
+npm run build
+npm run pm2     # starts the app, or reloads it if already running
+pm2 save
+```
+
+The app listens on `127.0.0.1:1010` (see `smi-partners/ecosystem.config.cjs`); put Nginx in front of it. Linux needs extra permission for ports below 1024, for example `sysctl net.ipv4.ip_unprivileged_port_start=1010`.
+
 ## Configuration
 
 Copy `smi-partners/.env.example` to `.env.local` and set the production domain:
