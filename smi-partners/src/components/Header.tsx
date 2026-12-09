@@ -54,8 +54,8 @@ export default function Header() {
         </a>
         <button className="menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-            <path d={open ? "M5 5l14 14M19 5L5 19" : "M3 7h18M3 12h18M3 17h18"} stroke="currentColor" strokeWidth="1.6" />
+          <svg viewBox="0 0 34 34" aria-hidden="true">
+            <path d={open ? "M11 11l12 12M23 11L11 23" : "M9.5 11h15M9.5 17.5h15M9.5 23.5h15"} stroke="currentColor" strokeWidth="1.5" />
           </svg>
         </button>
         <nav id="site-nav" className={`nav${open ? " is-open" : ""}`} aria-label="Main">

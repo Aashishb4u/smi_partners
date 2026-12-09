@@ -56,15 +56,15 @@ export function Hero() {
 
       <div className="frame">
         <Eyebrow>Ideas. Markets. Impact.</Eyebrow>
-        <h1 className="a f lh w5 tight" style={{ ...at(45, 129), ...fs(107, 102) }}>
+        <h1 className="a f lh w5 tight m-hero" style={{ ...at(45, 129), ...fs(107, 102) }}>
           Shape <br />
           Mobilise <br />
           Implement
         </h1>
-        <p className="a f lh w5" style={{ ...at(48, 458, 560), ...fs(26, 28) }}>
+        <p className="a f lh w5 m-lead" style={{ ...at(48, 458, 560), ...fs(26, 28) }}>
           Turning international needs and opportunities into structured initiatives and practical action.
         </p>
-        <p className="a f lh" style={{ ...at(48, 527, 676), ...fs(18, 19) }}>
+        <p className="a f lh m-body" style={{ ...at(48, 527, 676), ...fs(18, 19) }}>
           We work with private and public organisations pursuing international growth, engagement or other cross-border objectives,
           from opportunity assessment to realisation, government relations, stakeholder navigation and implementation across markets
           and geographies.
@@ -77,6 +77,11 @@ export function Hero() {
             </li>
           ))}
         </ul>
+        <p className="eyebrow f a" style={at(48, 695)}>
+          People <span className="gold">|</span> Markets <span className="gold">|</span> Partnerships <span className="gold">|</span> Impact
+        </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="m-only m-band" src="/img/m/hero.webp" alt="" aria-hidden="true" width={1170} height={1092} />
         <div className="a btn-row" style={at(48, 614)}>
           <a className="btn btn--dark" href="#contact" style={{ width: "calc(220 * var(--u))" }}>
             Discuss an initiative <Arrow />
@@ -85,9 +90,6 @@ export function Hero() {
             Explore our approach
           </a>
         </div>
-        <p className="eyebrow f a" style={at(48, 695)}>
-          People <span className="gold">|</span> Markets <span className="gold">|</span> Partnerships <span className="gold">|</span> Impact
-        </p>
         <p className="a rx f lh spaced right hero-caption" style={{ ...at(0, 683), "--r": 44, ...fs(9, 12) } as CSSProperties}>
           A more connected, <br />
           opportunity-rich world.
@@ -118,10 +120,10 @@ export function Why() {
         <p className="a f kicker" style={at(47, 119)}>
           Why this matters
         </p>
-        <h2 className="a f lh w5 tight" style={{ ...at(47, 139), ...fs(59.7, 66) }}>
+        <h2 className="a f lh w5 tight m-m" style={{ ...at(47, 139), ...fs(59.7, 66) }}>
           The gap between need and action
         </h2>
-        <p className="a f lh" style={{ ...at(48, 220, 795), ...fs(18, 19) }}>
+        <p className="a f lh m-body" style={{ ...at(48, 220, 795), ...fs(18, 19) }}>
           Organisations operating internationally, or considering international expansion, often face significant uncertainty. They must
           navigate complex and changing environments with fragmented resources, regulatory constraints, multiple stakeholders and limited
           implementation capacity.
@@ -145,6 +147,8 @@ export function Why() {
             meaningful, real-world progress across markets and geographies.
           </p>
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="m-only m-band" src="/img/m/why.webp" alt="" aria-hidden="true" width={1170} height={408} />
         <ScrollBtn to="values" />
       </div>
     </Slide>
@@ -166,7 +170,7 @@ export function Values() {
         <img src="/img/values-plate.webp" alt="" loading="lazy" />
       </div>
       <div className="frame">
-        <h2 className="a cx f lh w5 tight center" style={{ ...at(658.5, 115), ...fs(83, 91) }}>
+        <h2 className="a cx f lh w5 tight center m-l" style={{ ...at(658.5, 115), ...fs(83, 91) }}>
           Values
         </h2>
         <p className="a cx f kicker center" style={{ ...at(658.5, 206), marginRight: "-0.22em" }}>
@@ -211,7 +215,7 @@ export function Approach() {
           <Paths items={decor.approach} />
         </Decor>
         <Eyebrow>Our approach</Eyebrow>
-        <h2 className="a f lh w5 tight" style={{ ...at(47, 118), ...fs(66.9, 73.6) }}>
+        <h2 className="a f lh w5 tight m-m" style={{ ...at(47, 118), ...fs(66.9, 73.6) }}>
           How we move from need to action
         </h2>
         <ol className="a flow6" style={at(0, 279, 1317)}>
@@ -237,6 +241,8 @@ export function Approach() {
             structured action, mobilisation of the right resources and practical implementation.
           </p>
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="m-only m-band" src="/img/m/approach.webp" alt="" aria-hidden="true" width={1170} height={348} />
         <p className="a rx f lh spaced right hero-caption" style={{ ...at(0, 679), "--r": 45, ...fs(9, 12) } as CSSProperties}>
           From insight <br />
           to impact
